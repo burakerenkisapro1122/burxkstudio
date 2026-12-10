@@ -128,22 +128,21 @@ export default function GameModal({ game, onClose }) {
             <>
               <h3 className="modal__h3">System requirements</h3>
               <div className="sysreq">
-                <div className="sysreq__col">
-                  <h4>Minimum</h4>
-                  <ul>
-                    {game.requirements.minimum.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="sysreq__col">
-                  <h4>Recommended</h4>
-                  <ul>
-                    {game.requirements.recommended.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
+                {[
+                  { title: 'Minimum', items: game.requirements.minimum },
+                  ...(game.requirements.recommended
+                    ? [{ title: 'Recommended', items: game.requirements.recommended }]
+                    : []),
+                ].map((column) => (
+                  <div className="sysreq__col" key={column.title}>
+                    <h4>{column.title}</h4>
+                    <ul>
+                      {column.items.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
               </div>
             </>
           ) : null}

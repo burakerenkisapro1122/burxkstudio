@@ -28,18 +28,15 @@ export const games = [
     ],
     requirements: {
       minimum: [
-        'OS: Windows 10 64-bit',
-        'Processor: Intel Core i5-8400 / AMD Ryzen 5 2600',
-        'Memory: 8 GB RAM',
-        'Graphics: NVIDIA GTX 1060 6 GB / AMD RX 580',
-        'Storage: 12 GB available space',
-      ],
-      recommended: [
-        'OS: Windows 11 64-bit',
-        'Processor: Intel Core i7-10700 / AMD Ryzen 7 3700X',
-        'Memory: 16 GB RAM',
-        'Graphics: NVIDIA RTX 2060 / AMD RX 5700',
-        'Storage: 12 GB SSD',
+        'OS: Windows 10 (64-bit) — Unreal Engine 5 has no 32-bit support',
+        'Processor: 4-core Intel Core i5 or AMD Ryzen 3 class',
+        'Memory: 8 GB RAM (a browser running in the background may cause stutter)',
+        'Graphics: Dedicated GPU with DirectX 12 + Shader Model 6 (SM6), 4 GB VRAM minimum (GTX 1650 / RX 570 class)',
+        'Lumen & Nanite: DirectX 12 + SM6 required if Lumen, Nanite or Virtual Shadow Maps are enabled',
+        'Ray tracing: Hardware-accelerated Lumen needs NVIDIA RTX 2000, AMD RX 6000 or Intel Arc A-series and above',
+        'Storage: 4–5 GB free space (1.5 GB download; extra room for extraction and temp files)',
+        'Additional: Up-to-date GPU drivers; Visual C++ Redistributable and DirectX components if not bundled',
+        'Controls: Keyboard and mouse',
       ],
     },
     links: {
