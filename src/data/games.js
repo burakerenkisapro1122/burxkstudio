@@ -26,7 +26,7 @@ export const games = [
     ],
     links: {
       direct: '', // <- paste your DIRECT download link here
-      itch: '', // <- paste your itch.io page link here
+      itch: 'https://burxk-studio.itch.io/thelastlesson', // <- itch.io page
     },
   },
   {
