@@ -18,12 +18,30 @@ export const games = [
     engine: 'Unreal Engine 5',
     platforms: ['PC'],
     colors: ['#e11d48', '#8b5cf6', '#120812'],
+    tags: ['Singleplayer', 'Story Rich', 'Atmospheric'],
+    availability: 'Free',
     features: [
       'Single-player campaign built in Unreal Engine 5',
       'Atmospheric level design and lighting',
       'Story-driven experience from start to finish',
       'Optimised for Windows PC',
     ],
+    requirements: {
+      minimum: [
+        'OS: Windows 10 64-bit',
+        'Processor: Intel Core i5-8400 / AMD Ryzen 5 2600',
+        'Memory: 8 GB RAM',
+        'Graphics: NVIDIA GTX 1060 6 GB / AMD RX 580',
+        'Storage: 12 GB available space',
+      ],
+      recommended: [
+        'OS: Windows 11 64-bit',
+        'Processor: Intel Core i7-10700 / AMD Ryzen 7 3700X',
+        'Memory: 16 GB RAM',
+        'Graphics: NVIDIA RTX 2060 / AMD RX 5700',
+        'Storage: 12 GB SSD',
+      ],
+    },
     links: {
       direct: '', // <- paste your DIRECT download link here
       itch: 'https://burxk-studio.itch.io/thelastlesson', // <- itch.io page
@@ -42,6 +60,8 @@ export const games = [
     engine: 'Unreal Engine 5',
     platforms: ['PC'],
     colors: ['#22d3ee', '#3b82f6', '#061018'],
+    tags: ['Singleplayer', 'In Development'],
+    availability: 'Coming soon',
     features: [
       'Currently in active development',
       'Built in Unreal Engine 5',

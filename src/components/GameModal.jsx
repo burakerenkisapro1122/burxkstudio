@@ -102,6 +102,16 @@ export default function GameModal({ game, onClose }) {
             ))}
           </div>
 
+          {game.tags?.length ? (
+            <div className="modal__tags">
+              {game.tags.map((tag) => (
+                <span className="tag" key={tag}>
+                  {tag}
+                </span>
+              ))}
+            </div>
+          ) : null}
+
           <p className="modal__desc">{game.description}</p>
 
           <h3 className="modal__h3">Key features</h3>
@@ -113,6 +123,30 @@ export default function GameModal({ game, onClose }) {
               </li>
             ))}
           </ul>
+
+          {game.requirements ? (
+            <>
+              <h3 className="modal__h3">System requirements</h3>
+              <div className="sysreq">
+                <div className="sysreq__col">
+                  <h4>Minimum</h4>
+                  <ul>
+                    {game.requirements.minimum.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="sysreq__col">
+                  <h4>Recommended</h4>
+                  <ul>
+                    {game.requirements.recommended.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </>
+          ) : null}
 
           <h3 className="modal__h3">Screenshots</h3>
           <div className="shots">

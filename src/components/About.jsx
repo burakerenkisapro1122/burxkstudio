@@ -9,7 +9,7 @@ export default function About() {
         <div className="about__visual" data-reveal>
           <div className="about__logo-tile">
             <Logo size={96} />
-            <span className="about__est">EST. 2019</span>
+            <span className="about__est">EST. 2026</span>
           </div>
           <div className="about__visual-glow" aria-hidden="true" />
         </div>
@@ -38,7 +38,7 @@ export default function About() {
           </ul>
 
           <blockquote className="about__quote">
-            “Make the game you want to stay up all night playing.”
+            “Dreams to real”
             <cite>— Burxk</cite>
           </blockquote>
         </div>

@@ -6,9 +6,20 @@ function statusTone(status) {
   return 'warm'
 }
 
+function WindowsIcon() {
+  return (
+    <svg className="win-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+      <rect x="1" y="1" width="6.2" height="6.2" rx="0.4" fill="currentColor" />
+      <rect x="8.8" y="1" width="6.2" height="6.2" rx="0.4" fill="currentColor" />
+      <rect x="1" y="8.8" width="6.2" height="6.2" rx="0.4" fill="currentColor" />
+      <rect x="8.8" y="8.8" width="6.2" height="6.2" rx="0.4" fill="currentColor" />
+    </svg>
+  )
+}
+
 export default function GameCard({ game, index, onOpen }) {
   return (
-    <article className="card" data-reveal style={{ '--d': `${index * 90}ms` }}>
+    <article className="card" style={{ '--d': `${index * 80}ms` }}>
       <button
         type="button"
         className="card__btn"
@@ -30,6 +41,26 @@ export default function GameCard({ game, index, onOpen }) {
           </span>
           <span className="card__title">{game.title}</span>
           <span className="card__tagline">{game.tagline}</span>
+
+          {game.tags?.length ? (
+            <span className="card__tags">
+              {game.tags.map((tag) => (
+                <span className="tag" key={tag}>
+                  {tag}
+                </span>
+              ))}
+            </span>
+          ) : null}
+        </span>
+
+        <span className="card__foot">
+          <span className="card__platform">
+            <WindowsIcon />
+            {game.platforms.includes('PC') ? 'Windows' : game.platforms.join(' · ')}
+          </span>
+          <span className={`card__price ${game.availability === 'Free' ? 'is-free' : ''}`}>
+            {game.availability}
+          </span>
         </span>
       </button>
     </article>

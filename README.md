@@ -51,7 +51,7 @@ Logo dosyası: **`public/logos/logo.svg`**
 |---|---|
 | E-posta (`burxkstudio@gmail.com`) | `src/config.js` → `email` |
 | Navbar yazısı (BURXK / STUDIO) | `src/config.js` → `wordmarkTop` / `wordmarkBottom` |
-| Oyun adı, açıklama, renkler, durum | `src/data/games.js` |
+| Oyun adı, açıklama, etiketler, renkler, fiyat/durum, sistem gereksinimleri | `src/data/games.js` |
 | Renk paleti / fontlar | `src/styles/global.css` → `:root` |
 | Sosyal medya linkleri | `src/components/Footer.jsx` |
 

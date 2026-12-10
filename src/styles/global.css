@@ -673,6 +673,10 @@ p {
   padding: 6.5rem 0;
 }
 
+.section--store {
+  background: radial-gradient(ellipse 70% 42% at 50% 0%, rgba(102, 192, 244, 0.055), transparent 70%);
+}
+
 .section__head {
   max-width: 58ch;
   margin-bottom: 3.25rem;
@@ -692,6 +696,63 @@ p {
   line-height: 1.7;
 }
 
+.section--store .section__head {
+  margin-bottom: 2.1rem;
+}
+
+/* ---------- Store bar ---------- */
+
+.store-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.store-tabs {
+  display: inline-flex;
+  gap: 0.25rem;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 0.3rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.store-tab {
+  padding: 0.5rem 0.9rem;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.store-tab:hover {
+  color: var(--text);
+}
+
+.store-tab.is-active {
+  background: linear-gradient(92deg, rgba(139, 92, 246, 0.22), rgba(34, 211, 238, 0.18));
+  box-shadow: inset 0 0 0 1px rgba(139, 92, 246, 0.35);
+  color: #fff;
+}
+
+.store-count {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
 /* ---------- Game grid ---------- */
 
 .games {
@@ -706,6 +767,8 @@ p {
   border-radius: var(--radius);
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012));
   overflow: hidden;
+  animation: card-in 0.55s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+  animation-delay: var(--d, 0ms);
   transition:
     transform 0.45s cubic-bezier(0.2, 0.7, 0.3, 1),
     border-color 0.35s ease,
@@ -811,6 +874,68 @@ p {
   font-size: 0.94rem;
   line-height: 1.55;
   max-width: 46ch;
+}
+
+.card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.9rem;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid rgba(102, 192, 244, 0.22);
+  border-radius: 999px;
+  background: rgba(102, 192, 244, 0.08);
+  color: #9ecbe8;
+  font-size: 0.68rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 1.5rem;
+  border-top: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.022);
+}
+
+.card__platform {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.win-icon {
+  width: 12px;
+  height: 12px;
+  color: #9ecbe8;
+}
+
+.card__price {
+  padding: 0.28rem 0.6rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #d5d7e2;
+  white-space: nowrap;
+}
+
+.card__price.is-free {
+  border-color: rgba(52, 211, 153, 0.35);
+  background: rgba(52, 211, 153, 0.08);
+  color: #6ee7b7;
 }
 
 /* ---------- About ---------- */
@@ -1035,6 +1160,13 @@ p {
   margin-bottom: 1.4rem;
 }
 
+.modal__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: -0.7rem 0 1.5rem;
+}
+
 .modal__desc {
   color: #c5c7d4;
   font-size: 1.02rem;
@@ -1069,6 +1201,41 @@ p {
   font-size: 0.6rem;
   margin-top: 0.42rem;
   flex-shrink: 0;
+}
+
+.sysreq {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.sysreq__col {
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.sysreq__col h4 {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+}
+
+.sysreq__col li {
+  padding: 0.28rem 0;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.055);
+  color: #b9bccb;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.sysreq__col li:last-child {
+  border-bottom: 0;
 }
 
 .shots {
@@ -1261,6 +1428,17 @@ p {
   }
 }
 
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -1419,6 +1597,14 @@ p {
 
   .shot {
     aspect-ratio: 16 / 9;
+  }
+
+  .sysreq {
+    grid-template-columns: 1fr;
+  }
+
+  .card__foot {
+    padding: 0.75rem 1.25rem;
   }
 
   .footer__cta {
