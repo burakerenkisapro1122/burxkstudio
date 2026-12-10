@@ -1,24 +1,26 @@
 import Logo from './Logo.jsx'
 import { site } from '../config.js'
-
-const socials = [
-  { label: 'Steam', href: '#' },
-  { label: 'YouTube', href: '#' },
-  { label: 'Discord', href: '#' },
-  { label: 'X', href: '#' },
-]
+import { useI18n } from '../i18n/LanguageProvider.jsx'
 
 export default function Footer() {
+  const { t } = useI18n()
+
+  const socials = [
+    { label: 'itch.io', href: site.itchStudio, external: true },
+    { label: 'Email', href: `mailto:${site.email}`, external: false },
+  ]
+
   return (
     <footer className="footer" id="contact">
       <div className="container">
         <div className="footer__cta" data-reveal>
           <div>
-            <span className="eyebrow">Contact</span>
+            <span className="eyebrow">{t.footer.eyebrow}</span>
             <h2 className="footer__title">
-              Got a project?
+              {t.footer.titleLead}
               <br />
-              Let’s talk<span className="grad">.</span>
+              {t.footer.titleBreak}
+              <span className="grad">.</span>
             </h2>
           </div>
           <a className="footer__mail" href={`mailto:${site.email}`}>
@@ -33,16 +35,20 @@ export default function Footer() {
             <span className="footer__wordmark">{site.wordmarkLower}</span>
           </a>
 
-          <nav className="footer__socials" aria-label="Social links">
+          <nav className="footer__socials" aria-label={t.a11y.socials}>
             {socials.map((social) => (
-              <a key={social.label} href={social.href} target="_blank" rel="noreferrer">
+              <a
+                key={social.label}
+                href={social.href}
+                {...(social.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              >
                 {social.label}
               </a>
             ))}
           </nav>
 
           <p className="footer__note">
-            © {new Date().getFullYear()} {site.name}. All rights reserved.
+            © {new Date().getFullYear()} {site.name}. {t.footer.note}
           </p>
         </div>
       </div>

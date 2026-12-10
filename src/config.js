@@ -2,7 +2,9 @@
 export const site = {
   name: 'Burxk Studio',
   email: 'burxkstudio@gmail.com',
-  founded: 2019,
+
+  // Public studio page on itch.io (used by the footer).
+  itchStudio: 'https://burxk-studio.itch.io',
 
   // Logo file lives in /public/logos/. Replace that file or change the path below.
   logo: '/logos/logo.svg',

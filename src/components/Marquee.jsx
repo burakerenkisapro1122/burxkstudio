@@ -1,9 +1,9 @@
-import { marqueeItems } from '../data/games.js'
+import { useI18n } from '../i18n/LanguageProvider.jsx'
 
-function Row() {
+function Row({ items }) {
   return (
     <div className="marquee__row" aria-hidden="true">
-      {marqueeItems.map((item) => (
+      {items.map((item) => (
         <span className="marquee__item" key={item}>
           {item}
           <span className="marquee__sep">✦</span>
@@ -14,11 +14,13 @@ function Row() {
 }
 
 export default function Marquee() {
+  const { t } = useI18n()
+
   return (
     <div className="marquee">
       <div className="marquee__track">
-        <Row />
-        <Row />
+        <Row items={t.marquee} />
+        <Row items={t.marquee} />
       </div>
     </div>
   )

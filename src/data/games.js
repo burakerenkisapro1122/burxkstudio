@@ -1,81 +1,140 @@
-// All game content lives here. Edit titles, text and links below.
+// All game content lives here.
 //
-// WHERE TO PASTE DOWNLOAD LINKS:
-//   links.direct  -> direct download URL (Google Drive, Dropbox, your host...)
-//   links.itch    -> your itch.io game page URL
-// Leave a link as an empty string ('') to hide that button on the site.
+// MEDIA
+//   Put real files in /public/games/<game-id>/:
+//     cover.jpg          — 16:9 cover used by the hero, cards and modal banner
+//     screenshot-1.jpg   — real in-game screenshot (never mock-ups or concept art)
+//   Then fill coverImage / screenshots below. If a file is missing the site
+//   shows an honest "cover art pending" placeholder instead of fake artwork.
+//
+// LINKS
+//   storeUrl      -> public store page (itch.io). Leave '' to hide the button.
+//   links.direct  -> direct download URL. Leave '' to hide the button.
+//
+// Each game has shared, language-neutral fields plus an `en` and a `tr` block.
 export const games = [
   {
     id: 'the-last-lesson',
     title: 'The Last Lesson',
-    mark: 'LL',
-    tagline: 'Some lessons stay with you forever.',
-    description:
-      'The Last Lesson is Burxk Studio’s debut release — a single-player experience built in Unreal Engine 5. It is focused on atmosphere, pacing and the small details that make a world feel real. Download it below and see where it takes you.',
-    genre: 'Single-player Story',
-    status: 'Released',
-    year: '2026',
+    releaseLabel: '2026',
     engine: 'Unreal Engine 5',
     platforms: ['PC'],
-    colors: ['#e11d48', '#8b5cf6', '#120812'],
-    tags: ['Singleplayer', 'Story Rich', 'Atmospheric'],
-    availability: 'Free',
-    features: [
-      'Single-player campaign built in Unreal Engine 5',
-      'Atmospheric level design and lighting',
-      'Story-driven experience from start to finish',
-      'Optimised for Windows PC',
-    ],
-    requirements: {
-      minimum: [
-        'OS: Windows 10 (64-bit) — Unreal Engine 5 has no 32-bit support',
-        'Processor: 4-core Intel Core i5 or AMD Ryzen 3 class',
-        'Memory: 8 GB RAM (a browser running in the background may cause stutter)',
-        'Graphics: Dedicated GPU with DirectX 12 + Shader Model 6 (SM6), 4 GB VRAM minimum (GTX 1650 / RX 570 class)',
-        'Lumen & Nanite: DirectX 12 + SM6 required if Lumen, Nanite or Virtual Shadow Maps are enabled',
-        'Ray tracing: Hardware-accelerated Lumen needs NVIDIA RTX 2000, AMD RX 6000 or Intel Arc A-series and above',
-        'Storage: 4–5 GB free space (1.5 GB download; extra room for extraction and temp files)',
-        'Additional: Up-to-date GPU drivers; Visual C++ Redistributable and DirectX components if not bundled',
-        'Controls: Keyboard and mouse',
-      ],
+    status: 'released', // released | inDevelopment | earlyAccess
+    availability: 'free', // free | comingSoon
+    coverImage: '/games/the-last-lesson/cover.jpg',
+    coverAlt: {
+      en: 'Cover art for The Last Lesson',
+      tr: 'The Last Lesson kapak görseli',
     },
+    // TODO: add real in-game screenshots to /public/games/the-last-lesson/.
+    // Do not use mock-ups, concept art or AI images labelled as gameplay.
+    screenshots: [
+      // {
+      //   src: '/games/the-last-lesson/screenshot-1.jpg',
+      //   alt: { en: 'In-game screenshot description', tr: 'Oyun içi görüntü açıklaması' },
+      //   caption: { en: 'Short caption', tr: 'Kısa başlık' },
+      // },
+    ],
+    storeUrl: 'https://burxk-studio.itch.io/thelastlesson',
     links: {
       direct: '', // <- paste your DIRECT download link here
-      itch: 'https://burxk-studio.itch.io/thelastlesson', // <- itch.io page
+    },
+    en: {
+      genre: 'Horror',
+      tagline: 'Some lessons stay with you forever.',
+      description:
+        'The Last Lesson is Burxk Studio’s debut release — a short single-player horror game built in Unreal Engine 5. It is not a big game, and almost any modern PC can run it. Play at your own pace and follow the story through to the end.',
+      tags: ['Singleplayer', 'Horror', 'Atmospheric'],
+      // TODO: replace these placeholders with verified facts from the final build.
+      features: [
+        'Single-player horror experience built in Unreal Engine 5',
+        'TODO: Estimated playtime — confirm with the final build',
+        'TODO: Camera perspective — first-person or third-person',
+        'TODO: Controller support — confirm which input devices are tested',
+      ],
+      // TODO: verify these values on real hardware before publishing them
+      // as final requirements. They describe the current build, not a benchmark.
+      requirements: {
+        minimum: {
+          os: 'Windows 10 (64-bit) — Unreal Engine 5 has no 32-bit support',
+          cpu: '4-core Intel Core i5 or AMD Ryzen 3 class',
+          memory: '8 GB RAM (a background browser may cause stutter)',
+          gpu: 'DirectX 12 + Shader Model 6 (SM6), 4 GB VRAM (GTX 1650 / RX 570 class)',
+          storage: '4–5 GB free space (1.5 GB download plus room for extraction)',
+          lumen: 'DirectX 12 + SM6 required if Lumen, Nanite or Virtual Shadow Maps are enabled',
+          raytracing:
+            'Hardware-accelerated Lumen needs NVIDIA RTX 2000, AMD RX 6000 or Intel Arc A-series or newer',
+          software:
+            'Up-to-date GPU drivers; Visual C++ Redistributable and DirectX components if not bundled',
+          controls: 'Keyboard and mouse',
+        },
+      },
+    },
+    tr: {
+      genre: 'Korku',
+      tagline: 'Bazı dersler peşini asla bırakmaz.',
+      description:
+        'The Last Lesson, Burxk Studio’nun ilk oyunu — Unreal Engine 5 ile geliştirilen kısa ve tek oyunculu bir korku oyunu. Büyük bir oyun değil; neredeyse her modern PC çalıştırabilir. Kendi temponuzda oynayın ve hikâyeyi sonuna kadar takip edin.',
+      tags: ['Tek Oyunculu', 'Korku', 'Atmosferik'],
+      // TODO: bu yer tutucuları final sürümden doğrulanmış bilgilerle değiştir.
+      features: [
+        'Unreal Engine 5 ile geliştirilen tek oyunculu korku deneyimi',
+        'TODO: Tahmini oynanış süresi — final sürümle doğrula',
+        'TODO: Kamera açısı — birinci şahıs veya üçüncü şahıs',
+        'TODO: Kontrolcü desteği — test edilen giriş aygıtlarını doğrula',
+      ],
+      // TODO: bu değerleri yayınlamadan önce gerçek donanımda doğrula.
+      // Mevcut sürümü anlatır; ölçümlenmiş bir test sonucu değildir.
+      requirements: {
+        minimum: {
+          os: 'Windows 10 (64-bit) — Unreal Engine 5 32-bit desteklemez',
+          cpu: '4 çekirdekli Intel Core i5 veya AMD Ryzen 3 sınıfı',
+          memory: '8 GB RAM (arka planda açık tarayıcı takılmaya neden olabilir)',
+          gpu: 'DirectX 12 + Shader Model 6 (SM6), 4 GB VRAM (GTX 1650 / RX 570 sınıfı)',
+          storage: '4–5 GB boş alan (1.5 GB indirme ve çıkarma payı ile)',
+          lumen: 'Lumen, Nanite veya Virtual Shadow Maps açıksa DirectX 12 + SM6 gerekir',
+          raytracing:
+            'Donanım hızlandırmalı Lumen için NVIDIA RTX 2000, AMD RX 6000 veya Intel Arc A serisi ve üstü gerekir',
+          software:
+            'Güncel ekran kartı sürücüsü; paketle gelmiyorsa Visual C++ Redistributable ve DirectX bileşenleri',
+          controls: 'Klavye ve fare',
+        },
+      },
     },
   },
   {
     id: 'slot-1',
     title: 'Slot 1',
-    mark: 'S1',
-    tagline: 'The next Burxk Studio project is in the works.',
-    description:
-      'Our next game is in active development. “Slot 1” is a working title — the world, the mechanics and the reveal date are under wraps for now. Follow the studio on itch.io to be the first to know when it goes public.',
-    genre: 'Untitled Project',
-    status: 'In Development',
-    year: 'TBA',
+    releaseLabel: 'TBA',
     engine: 'Unreal Engine 5',
     platforms: ['PC'],
-    colors: ['#22d3ee', '#3b82f6', '#061018'],
-    tags: ['Singleplayer', 'In Development'],
-    availability: 'Coming soon',
-    features: [
-      'Currently in active development',
-      'Built in Unreal Engine 5',
-      'Screenshots and details to be revealed',
-    ],
+    status: 'inDevelopment',
+    availability: 'comingSoon',
+    coverImage: '/games/slot-1/cover.jpg',
+    coverAlt: {
+      en: 'Cover art for the next Burxk Studio project',
+      tr: 'Burxk Studio’nun bir sonraki projesinin kapak görseli',
+    },
+    screenshots: [], // no public media yet
+    storeUrl: '', // no public store page yet
     links: {
-      direct: '', // <- leave empty while in development
-      itch: '', // <- optional: your itch.io page
+      direct: '', // leave empty while in development
+    },
+    en: {
+      genre: 'Unannounced project',
+      tagline: 'A working title for the next Burxk Studio project.',
+      description:
+        '“Slot 1” is a working title, not a public game yet. The project is still in development: the world, the mechanics and the release window are not public. No screenshots or download are available.',
+      tags: [],
+      features: [],
+    },
+    tr: {
+      genre: 'Duyurulmamış proje',
+      tagline: 'Burxk Studio’nun bir sonraki projesi için geçici bir ad.',
+      description:
+        '“Slot 1” herkese açık bir oyun değil, geçici bir çalışma adı. Proje hâlâ geliştirme aşamasında: dünya, mekanikler ve çıkış zamanı henüz açıklanmadı. Ekran görüntüsü veya indirme bulunmuyor.',
+      tags: [],
+      features: [],
     },
   },
-]
-
-export const marqueeItems = [
-  'The Last Lesson — out now',
-  'Slot 1 — in development',
-  'Unreal Engine 5',
-  'Built for PC',
-  'Independent Studio',
-  '2026',
 ]

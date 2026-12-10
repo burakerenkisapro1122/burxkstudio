@@ -9,7 +9,14 @@ import GameModal from './components/GameModal.jsx'
 import { games } from './data/games.js'
 
 export default function App() {
-  const [activeGame, setActiveGame] = useState(null)
+  const [activeGame, setActiveGame] = useState(() => {
+    try {
+      const id = new URLSearchParams(window.location.search).get('game')
+      return games.find((game) => game.id === id) ?? null
+    } catch {
+      return null
+    }
+  })
 
   useEffect(() => {
     const elements = document.querySelectorAll('[data-reveal]')
@@ -37,7 +44,7 @@ export default function App() {
 
   return (
     <>
-      <Navbar />
+      <Navbar featured={games[0]} />
       <main>
         <Hero featured={games[0]} onSelect={setActiveGame} />
         <Marquee />

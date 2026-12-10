@@ -1,7 +1,21 @@
-import CoverArt from './CoverArt.jsx'
+import GameMedia from './GameMedia.jsx'
+import { useI18n } from '../i18n/LanguageProvider.jsx'
 
 export default function Hero({ featured, onSelect }) {
-  const hasDirect = Boolean(featured.links?.direct)
+  const { lang, t } = useI18n()
+  const text = featured[lang] ?? featured.en
+
+  const primaryHref = featured.links?.direct || featured.storeUrl || '#games'
+  const isExternal = primaryHref.startsWith('http')
+  const primaryLabel =
+    featured.links?.direct || featured.storeUrl ? t.hero.playFeatured : t.hero.explore
+
+  const specs = [
+    featured.engine,
+    featured.platforms.includes('PC') ? t.store.windows : featured.platforms.join(' · '),
+    text.genre,
+    t.availability[featured.availability] ?? featured.availability,
+  ]
 
   return (
     <section className="hero" id="top">
@@ -11,71 +25,58 @@ export default function Hero({ featured, onSelect }) {
         <div className="hero__copy">
           <span className="chip">
             <span className="chip__dot" />
-            Independent game studio · Unreal Engine 5
+            {t.hero.chip}
           </span>
 
           <h1 className="hero__title">
-            Worlds built in
-            <span className="grad"> Unreal.</span>
+            {t.hero.titleLead}
+            {t.hero.titleLead ? ' ' : ''}
+            <span className="grad">{t.hero.titleAccent}</span>
+            {t.hero.titleTail}
           </h1>
 
-          <p className="hero__lead">
-            Burxk Studio crafts bold, cinematic games with tight mechanics and worlds
-            you can get lost in. Small team. Big worlds. Zero compromises.
-          </p>
+          <p className="hero__lead">{t.hero.lead}</p>
 
           <div className="hero__actions">
-            <a className="btn btn--primary btn--lg" href="#games">
-              Explore games
-              <span aria-hidden="true">↓</span>
+            <a
+              className="btn btn--primary btn--lg"
+              href={primaryHref}
+              {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            >
+              {primaryLabel}
+              <span aria-hidden="true">{isExternal ? '↗' : '↓'}</span>
             </a>
-            {hasDirect ? (
-              <a
-                className="btn btn--ghost btn--lg"
-                href={featured.links.direct}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <span className="btn__play" aria-hidden="true">
-                  ↓
-                </span>
-                Download {featured.title}
-              </a>
-            ) : (
-              <button type="button" className="btn btn--ghost btn--lg" onClick={() => onSelect(featured)}>
-                View featured game
-                <span aria-hidden="true">→</span>
-              </button>
-            )}
+            <button type="button" className="btn btn--ghost btn--lg" onClick={() => onSelect(featured)}>
+              {t.hero.details}
+              <span aria-hidden="true">→</span>
+            </button>
           </div>
 
-          <dl className="hero__stats">
-            <div>
-              <dt>Projects</dt>
-              <dd>02</dd>
-            </div>
-            <div>
-              <dt>Engine</dt>
-              <dd>UE5</dd>
-            </div>
-            <div>
-              <dt>Since</dt>
-              <dd>2019</dd>
-            </div>
-          </dl>
+          <ul className="hero__specs" aria-label={t.hero.specsLabel}>
+            {specs.map((spec) => (
+              <li className="hero__spec" key={spec}>
+                {spec}
+              </li>
+            ))}
+          </ul>
         </div>
 
         <button
           type="button"
           className="hero__art"
           onClick={() => onSelect(featured)}
-          aria-label={`Featured game: ${featured.title}`}
+          aria-label={`${t.hero.openFeatured}: ${featured.title}`}
         >
-          <span className="hero__art-label">Out now</span>
-          <CoverArt game={featured} />
+          <GameMedia game={featured} variant="hero" />
           <span className="hero__art-meta">
+            <span className="hero__art-info">
+              <span className="hero__art-status">{t.statuses[featured.status] ?? featured.status}</span>
+              <span aria-hidden="true">·</span>
+              <span>{text.genre}</span>
+              <span aria-hidden="true">·</span>
+              <span>{featured.releaseLabel}</span>
+            </span>
             <span className="hero__art-title">{featured.title}</span>
-            <span className="hero__art-genre">{featured.genre}</span>
           </span>
         </button>
       </div>

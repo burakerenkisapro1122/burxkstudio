@@ -1,8 +1,9 @@
-import CoverArt from './CoverArt.jsx'
+import GameMedia from './GameMedia.jsx'
+import { useI18n } from '../i18n/LanguageProvider.jsx'
 
 function statusTone(status) {
-  if (status === 'Released') return 'good'
-  if (status === 'Early Access') return 'violet'
+  if (status === 'released') return 'good'
+  if (status === 'earlyAccess') return 'violet'
   return 'warm'
 }
 
@@ -18,33 +19,42 @@ function WindowsIcon() {
 }
 
 export default function GameCard({ game, index, onOpen }) {
+  const { lang, t } = useI18n()
+  const text = game[lang] ?? game.en
+  const isTeaser = game.status === 'inDevelopment'
+
   return (
-    <article className="card" style={{ '--d': `${index * 80}ms` }}>
+    <article
+      className={`card ${isTeaser ? 'card--teaser' : ''}`}
+      style={{ '--d': `${index * 80}ms` }}
+    >
       <button
         type="button"
         className="card__btn"
         onClick={onOpen}
-        aria-label={`Open details for ${game.title}`}
+        aria-label={`${t.store.openAria} ${game.title}`}
       >
         <span className="card__cover">
-          <CoverArt game={game} />
+          <GameMedia game={game} />
           <span className="card__view">
-            View game <span aria-hidden="true">→</span>
+            {isTeaser ? t.store.preview : t.store.view} <span aria-hidden="true">→</span>
           </span>
         </span>
 
         <span className="card__body">
           <span className="card__meta">
-            <span className={`badge badge--${statusTone(game.status)}`}>{game.status}</span>
-            <span className="card__genre">{game.genre}</span>
-            <span className="card__year">{game.year}</span>
+            <span className={`badge badge--${statusTone(game.status)}`}>
+              {t.statuses[game.status] ?? game.status}
+            </span>
+            {!isTeaser ? <span className="card__genre">{text.genre}</span> : null}
+            <span className="card__year">{game.releaseLabel}</span>
           </span>
           <span className="card__title">{game.title}</span>
-          <span className="card__tagline">{game.tagline}</span>
+          <span className="card__tagline">{text.tagline}</span>
 
-          {game.tags?.length ? (
+          {text.tags?.length ? (
             <span className="card__tags">
-              {game.tags.map((tag) => (
+              {text.tags.map((tag) => (
                 <span className="tag" key={tag}>
                   {tag}
                 </span>
@@ -56,11 +66,15 @@ export default function GameCard({ game, index, onOpen }) {
         <span className="card__foot">
           <span className="card__platform">
             <WindowsIcon />
-            {game.platforms.includes('PC') ? 'Windows' : game.platforms.join(' · ')}
+            {game.platforms.includes('PC') ? t.store.windows : game.platforms.join(' · ')}
           </span>
-          <span className={`card__price ${game.availability === 'Free' ? 'is-free' : ''}`}>
-            {game.availability}
-          </span>
+          {isTeaser ? (
+            <span className="card__teaser-note">{t.store.teaserNote}</span>
+          ) : (
+            <span className={`card__price ${game.availability === 'free' ? 'is-free' : ''}`}>
+              {t.availability[game.availability] ?? game.availability}
+            </span>
+          )}
         </span>
       </button>
     </article>
