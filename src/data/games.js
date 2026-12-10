@@ -28,13 +28,29 @@ export const games = [
     },
     // TODO: add real in-game screenshots to /public/games/the-last-lesson/.
     // Do not use mock-ups, concept art or AI images labelled as gameplay.
-    screenshots: [
-      // {
-      //   src: '/games/the-last-lesson/screenshot-1.jpg',
-      //   alt: { en: 'In-game screenshot description', tr: 'Oyun içi görüntü açıklaması' },
-      //   caption: { en: 'Short caption', tr: 'Kısa başlık' },
-      // },
-    ],
+screenshots: [
+  {
+    src: '/games/the-last-lesson/screenshot-1.jpg',
+    alt: { en: 'The Last Lesson screenshot 1', tr: 'The Last Lesson ekran görüntüsü 1' },
+    caption: { en: '', tr: '' },
+  },
+  {
+    src: '/games/the-last-lesson/screenshot-2.jpg',
+    alt: { en: 'The Last Lesson screenshot 2', tr: 'The Last Lesson ekran görüntüsü 2' },
+    caption: { en: '', tr: '' },
+  },
+  {
+    src: '/games/the-last-lesson/screenshot-3.jpg',
+    alt: { en: 'The Last Lesson screenshot 3', tr: 'The Last Lesson ekran görüntüsü 3' },
+    caption: { en: '', tr: '' },
+  },
+  {
+    src: '/games/the-last-lesson/screenshot-4.jpg',
+    alt: { en: 'The Last Lesson screenshot 4', tr: 'The Last Lesson ekran görüntüsü 4' },
+    caption: { en: '', tr: '' },
+  },
+],
+
     storeUrl: 'https://burxk-studio.itch.io/thelastlesson',
     links: {
       direct: '', // <- paste your DIRECT download link here
