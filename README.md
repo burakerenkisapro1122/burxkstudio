@@ -20,6 +20,7 @@ Then open http://localhost:5173.
 Her oyunun kendi klasörü var:
 
 ```
+
 public/games/
 ├─ the-last-lesson/
 │  ├─ cover.jpg          ← 16:9 kapak (hero, kart, modal)
